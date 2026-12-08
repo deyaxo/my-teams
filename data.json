@@ -1,0 +1,334 @@
+{
+ "updated": "2026-12-07",
+ "tv": {
+  "byEvent": {
+   "401938871": [
+    "Univision",
+    "TUDN",
+    "ViX"
+   ],
+   "401938872": [
+    "Telemundo",
+    "Universo",
+    "Peacock"
+   ]
+  },
+  "byHomeTeam": {
+   "ligamx:219": [
+    "Telemundo",
+    "Universo",
+    "Peacock"
+   ]
+  },
+  "note": "Liga MX US channels, checked Dec 7 2026"
+ },
+ "f1": {
+  "season": 2027,
+  "note": "Who drives where next season. The 2027 grid was reported complete on Nov 26, 2026: 21 drivers stay where they are and Haas brings in one new face.",
+  "teams": [
+   {
+    "team": "McLaren",
+    "logo": "https://r2.thesportsdb.com/images/media/team/badge/kzqi7v1743602056.png",
+    "color": "#ff8000",
+    "drivers": [
+     {
+      "name": "Lando Norris",
+      "status": "stay"
+     },
+     {
+      "name": "Oscar Piastri",
+      "status": "stay"
+     }
+    ]
+   },
+   {
+    "team": "Mercedes",
+    "logo": "https://r2.thesportsdb.com/images/media/team/badge/6caw0r1744037679.png",
+    "color": "#00a19c",
+    "drivers": [
+     {
+      "name": "Kimi Antonelli",
+      "status": "stay"
+     },
+     {
+      "name": "George Russell",
+      "status": "stay"
+     }
+    ]
+   },
+   {
+    "team": "Red Bull",
+    "logo": "https://r2.thesportsdb.com/images/media/team/badge/nhlev81679826274.png",
+    "color": "#3671c6",
+    "drivers": [
+     {
+      "name": "Max Verstappen",
+      "status": "stay"
+     },
+     {
+      "name": "Isack Hadjar",
+      "status": "stay"
+     }
+    ]
+   },
+   {
+    "team": "Ferrari",
+    "logo": "https://r2.thesportsdb.com/images/media/team/badge/rxwsqv1420417429.png",
+    "color": "#e8002d",
+    "drivers": [
+     {
+      "name": "Charles Leclerc",
+      "status": "stay"
+     },
+     {
+      "name": "Lewis Hamilton",
+      "status": "stay"
+     }
+    ]
+   },
+   {
+    "team": "Williams",
+    "logo": "https://r2.thesportsdb.com/images/media/team/badge/fp1cil1740776050.png",
+    "color": "#1868db",
+    "drivers": [
+     {
+      "name": "Carlos Sainz",
+      "status": "stay"
+     },
+     {
+      "name": "Alexander Albon",
+      "status": "stay"
+     }
+    ]
+   },
+   {
+    "team": "Racing Bulls",
+    "logo": "https://r2.thesportsdb.com/images/media/team/badge/ot7pjx1740775883.png",
+    "color": "#6692ff",
+    "drivers": [
+     {
+      "name": "Liam Lawson",
+      "status": "stay"
+     },
+     {
+      "name": "Arvid Lindblad",
+      "status": "stay"
+     }
+    ]
+   },
+   {
+    "team": "Aston Martin",
+    "logo": "https://r2.thesportsdb.com/images/media/team/badge/ez5rlk1740774066.png",
+    "color": "#229971",
+    "drivers": [
+     {
+      "name": "Fernando Alonso",
+      "status": "stay"
+     },
+     {
+      "name": "Lance Stroll",
+      "status": "stay"
+     }
+    ]
+   },
+   {
+    "team": "Haas",
+    "logo": "https://r2.thesportsdb.com/images/media/team/badge/9yp3s51740773680.png",
+    "color": "#8a8d91",
+    "drivers": [
+     {
+      "name": "Oliver Bearman",
+      "status": "stay"
+     },
+     {
+      "name": "Rafael Câmara",
+      "status": "new",
+      "note": "First full season. Ferrari junior who stood in for Ocon at the end of 2026"
+     }
+    ]
+   },
+   {
+    "team": "Audi",
+    "logo": "https://r2.thesportsdb.com/images/media/team/badge/3uce6h1773158180.png",
+    "color": "#bb0a30",
+    "drivers": [
+     {
+      "name": "Nico Hülkenberg",
+      "status": "stay"
+     },
+     {
+      "name": "Gabriel Bortoleto",
+      "status": "stay"
+     }
+    ]
+   },
+   {
+    "team": "Alpine",
+    "logo": "https://r2.thesportsdb.com/images/media/team/badge/ozhoj31740774899.png",
+    "color": "#ff5fa2",
+    "drivers": [
+     {
+      "name": "Pierre Gasly",
+      "status": "stay"
+     },
+     {
+      "name": "Franco Colapinto",
+      "status": "stay"
+     }
+    ]
+   },
+   {
+    "team": "Cadillac",
+    "logo": "https://r2.thesportsdb.com/images/media/team/badge/2wqnjo1769429652.png",
+    "color": "#5b5b66",
+    "drivers": [
+     {
+      "name": "Sergio Pérez",
+      "status": "stay"
+     },
+     {
+      "name": "Valtteri Bottas",
+      "status": "stay"
+     }
+    ]
+   }
+  ],
+  "leaving": [
+   {
+    "name": "Esteban Ocon",
+    "team2026": "Haas",
+    "note": "Left Haas during 2026. No 2027 seat announced."
+   }
+  ],
+  "sources": [
+   {
+    "name": "RacingNews365",
+    "url": "https://racingnews365.com/complete-f1-2027-confirmed-driver-line-ups"
+   },
+   {
+    "name": "Grande Prêmio",
+    "url": "https://grandepremio.com/en/f1/f1-2027-grid-complete-all-22-drivers-and-11-teams-confirmed-after-haas-bearman-deal/"
+   },
+   {
+    "name": "The Race",
+    "url": "https://www.the-race.com/formula-1/2027-f1-grid-every-confirmed-driver/"
+   }
+  ]
+ },
+ "ligamxChampions": [
+  {
+   "tournament": "Clausura 2026",
+   "champion": "Cruz Azul",
+   "runnerUp": "Pumas UNAM",
+   "final": "0–0, 2–1"
+  },
+  {
+   "tournament": "Apertura 2025",
+   "champion": "Toluca",
+   "runnerUp": "Tigres UANL",
+   "final": "0–1, 2–1 (9–8 pens)"
+  },
+  {
+   "tournament": "Clausura 2025",
+   "champion": "Toluca",
+   "runnerUp": "América",
+   "final": "0–0, 2–0"
+  },
+  {
+   "tournament": "Apertura 2024",
+   "champion": "América",
+   "runnerUp": "Monterrey",
+   "final": "2–1, 1–1"
+  },
+  {
+   "tournament": "Clausura 2024",
+   "champion": "América",
+   "runnerUp": "Cruz Azul",
+   "final": "1–1, 1–0"
+  },
+  {
+   "tournament": "Apertura 2023",
+   "champion": "América",
+   "runnerUp": "Tigres UANL",
+   "final": "1–1, 3–0"
+  },
+  {
+   "tournament": "Clausura 2023",
+   "champion": "Tigres UANL",
+   "runnerUp": "Guadalajara",
+   "final": "0–0, 3–2"
+  },
+  {
+   "tournament": "Apertura 2022",
+   "champion": "Pachuca",
+   "runnerUp": "Toluca",
+   "final": "5–1, 3–1"
+  },
+  {
+   "tournament": "Clausura 2022",
+   "champion": "Atlas",
+   "runnerUp": "Pachuca",
+   "final": "2–0, 1–2"
+  },
+  {
+   "tournament": "Apertura 2021",
+   "champion": "Atlas",
+   "runnerUp": "León",
+   "final": "2–3, 1–0 (4–3 pens)"
+  },
+  {
+   "tournament": "Guardianes 2021",
+   "champion": "Cruz Azul",
+   "runnerUp": "Santos Laguna",
+   "final": "1–0, 1–1"
+  },
+  {
+   "tournament": "Guardianes 2020",
+   "champion": "León",
+   "runnerUp": "Pumas UNAM",
+   "final": "1–1, 2–0"
+  },
+  {
+   "tournament": "Apertura 2019",
+   "champion": "Monterrey",
+   "runnerUp": "América",
+   "final": "2–1, 1–2 (4–2 pens)"
+  },
+  {
+   "tournament": "Clausura 2019",
+   "champion": "Tigres UANL",
+   "runnerUp": "León",
+   "final": "1–0, 0–0"
+  },
+  {
+   "tournament": "Apertura 2018",
+   "champion": "América",
+   "runnerUp": "Cruz Azul",
+   "final": "0–0, 2–0"
+  },
+  {
+   "tournament": "Clausura 2018",
+   "champion": "Santos Laguna",
+   "runnerUp": "Toluca",
+   "final": "2–1, 1–1"
+  },
+  {
+   "tournament": "Apertura 2017",
+   "champion": "Tigres UANL",
+   "runnerUp": "Monterrey",
+   "final": "1–1, 2–1"
+  },
+  {
+   "tournament": "Clausura 2017",
+   "champion": "Guadalajara",
+   "runnerUp": "Tigres UANL",
+   "final": "2–2, 2–1"
+  },
+  {
+   "tournament": "Apertura 2016",
+   "champion": "Tigres UANL",
+   "runnerUp": "América",
+   "final": "1–1, 1–1 (3–0 pens)"
+  }
+ ]
+}

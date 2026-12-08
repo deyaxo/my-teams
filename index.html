@@ -190,7 +190,7 @@ input[type=search]{width:100%;font-size:17px;min-height:48px;padding:0 16px;bord
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 .pl.drv{box-shadow:none;background:var(--soft);align-content:start}.pl .stt2{justify-self:center}
 .stt2{font:700 12px Nunito,sans-serif;padding:3px 10px;border-radius:999px;background:var(--go);color:#fff}
-.stt2.new{background:var(--lilac)}.stt2.out{background:var(--lose)}
+.stt2.moved{background:#f39c3d}.stt2.new{background:var(--lilac)}.stt2.out{background:var(--lose)}
 .stband{padding:32px max(5vw,16px) 40px}
 .stband .wrap{max-width:1240px;margin:auto;display:grid;gap:14px}
 .tbl{display:grid;gap:6px}
@@ -372,8 +372,8 @@ async function loadF1(f){
       teams:[],tv:race?broadcasts(race):[],venue:e?.circuit?.fullName||'',note:''}});
 }
 // Known US listings ESPN doesn't carry (checked Dec 7 2026). Chivas home games: Telemundo/Universo/Peacock (NBCUniversal deal).
-const OVERRIDE={'401938871':['Univision','TUDN','ViX'],'401938872':['Telemundo','Universo','Peacock']};
-const TEAM_HOME={'ligamx:219':['Telemundo','Universo','Peacock']};
+let OVERRIDE={'401938871':['Univision','TUDN','ViX'],'401938872':['Telemundo','Universo','Peacock']};
+let TEAM_HOME={'ligamx:219':['Telemundo','Universo','Peacock']};
 const asTv=names=>names.map(nm=>({nm,st:/vix|peacock|\+|prime|tubi/i.test(nm),mk:'',guess:1}));
 function parseOdds(c){
   const all=c.odds||[];const o=all.find(x=>/draftkings/i.test(x.provider?.name||''))||null;if(!o)return null;
@@ -549,7 +549,7 @@ $('ptabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(
 
 // ---------- Formula 1: drivers, faces, 2027 grid ----------
 // 2027 grid as reported finalised on Nov 26 2026 (RacingNews365, Grande Prêmio); The Race, Oct 15 2026.
-const F1TEAMS=[
+let F1TEAMS=[
  {t:'McLaren',l:'https://r2.thesportsdb.com/images/media/team/badge/kzqi7v1743602056.png',c:'#ff8000',d:[['Lando Norris','stay'],['Oscar Piastri','stay']]},
  {t:'Mercedes',l:'https://r2.thesportsdb.com/images/media/team/badge/6caw0r1744037679.png',c:'#00a19c',d:[['Kimi Antonelli','stay'],['George Russell','stay']]},
  {t:'Red Bull',l:'https://r2.thesportsdb.com/images/media/team/badge/nhlev81679826274.png',c:'#3671c6',d:[['Max Verstappen','stay'],['Isack Hadjar','stay']]},
@@ -561,7 +561,9 @@ const F1TEAMS=[
  {t:'Audi',l:'https://r2.thesportsdb.com/images/media/team/badge/3uce6h1773158180.png',c:'#bb0a30',d:[['Nico Hülkenberg','stay'],['Gabriel Bortoleto','stay']]},
  {t:'Alpine',l:'https://r2.thesportsdb.com/images/media/team/badge/ozhoj31740774899.png',c:'#ff5fa2',d:[['Pierre Gasly','stay'],['Franco Colapinto','stay']]},
  {t:'Cadillac',l:'https://r2.thesportsdb.com/images/media/team/badge/2wqnjo1769429652.png',c:'#5b5b66',d:[['Sergio Pérez','stay'],['Valtteri Bottas','stay']]}];
-const F1OUT=[['Esteban Ocon','Haas','Left Haas during 2026. No 2027 seat announced.']];
+let F1NOTE='Who drives where next season. The 2027 grid was reported complete on Nov 26, 2026: 21 drivers stay where they are and Haas brings in one new face.';
+let F1SRC=[['RacingNews365','https://racingnews365.com/complete-f1-2027-confirmed-driver-line-ups'],['Grande Prêmio','https://grandepremio.com/en/f1/f1-2027-grid-complete-all-22-drivers-and-11-teams-confirmed-after-haas-bearman-deal/'],['The Race','https://www.the-race.com/formula-1/2027-f1-grid-every-confirmed-driver/']];let F1YEAR=2027;
+let F1OUT=[['Esteban Ocon','Haas','Left Haas during 2026. No 2027 seat announced.']];
 const last=n=>norm(String(n).split(' ').pop());
 const teamOf=n=>F1TEAMS.find(t=>t.d.some(d=>last(d[0])===last(n)));
 const espnHead=id=>id?'https://a.espncdn.com/i/headshots/rpm/players/full/'+id+'.png':'';
@@ -590,11 +592,11 @@ async function renderF1Grid(){
   $('roster').innerHTML='<div class="spin">Loading drivers…</div>';
   try{await f1Standings()}catch(e){}
   $('pln').textContent='2027 season';
-  const card=([n,st,why],t)=>{const s=idOf(n);return `<div class="pl drv">${face(n,s?.id,1)}<b>${esc(n)}</b><span class="meta">${s?.flag?`<img src="${esc(s.flag)}" alt="">`:''}${esc(s?.country||'')}</span><span class="stt2 ${st}">${st==='new'?'New for 2027':'Staying'}</span>${why?`<span class="meta" style="font-size:13px">${esc(why)}</span>`:''}</div>`};
-  $('roster').innerHTML=`<p class="meta">Who drives where next season. The 2027 grid was reported complete on Nov 26, 2026: 21 drivers stay where they are and Haas brings in one new face.</p>
+  const card=([n,st,why],t)=>{const s=idOf(n);return `<div class="pl drv">${face(n,s?.id,1)}<b>${esc(n)}</b><span class="meta">${s?.flag?`<img src="${esc(s.flag)}" alt="">`:''}${esc(s?.country||'')}</span><span class="stt2 ${esc(st)}">${st==='new'?'New for '+F1YEAR:st==='moved'?'New team for '+F1YEAR:'Staying'}</span>${why?`<span class="meta" style="font-size:13px">${esc(why)}</span>`:''}</div>`};
+  $('roster').innerHTML=`<p class="meta">${esc(F1NOTE)}</p>
    <div class="grid27">${F1TEAMS.map(t=>`<div class="tcard" style="--tc:${t.c}"><h3><img class="tlg" src="${esc(t.l)}" alt="">${esc(t.t)}</h3><div class="pair">${t.d.map(d=>card(d,t)).join('')}</div></div>`).join('')}
-   <div class="tcard out"><h3>Leaving the grid</h3><div class="pair">${F1OUT.map(([n,tm,why])=>`<div class="pl drv">${face(n,null,1,tm)}<b>${esc(n)}</b><span class="meta">${esc(tm)} in 2026</span><span class="stt2 out">Not on the 2027 grid</span><span class="meta" style="font-size:13px">${esc(why)}</span></div>`).join('')}</div></div></div>
-   <p class="meta">Sources: <a href="https://racingnews365.com/complete-f1-2027-confirmed-driver-line-ups" target="_blank" rel="noopener">RacingNews365</a>, <a href="https://grandepremio.com/en/f1/f1-2027-grid-complete-all-22-drivers-and-11-teams-confirmed-after-haas-bearman-deal/" target="_blank" rel="noopener">Grande Prêmio</a>, <a href="https://www.the-race.com/formula-1/2027-f1-grid-every-confirmed-driver/" target="_blank" rel="noopener">The Race</a>. Driver moves can still happen over the winter.</p>`;pump();
+   <div class="tcard out"><h3>Leaving the grid</h3><div class="pair">${F1OUT.map(([n,tm,why])=>`<div class="pl drv">${face(n,null,1,tm)}<b>${esc(n)}</b><span class="meta">${esc(tm)} in 2026</span><span class="stt2 out">Not on the ${F1YEAR} grid</span><span class="meta" style="font-size:13px">${esc(why)}</span></div>`).join('')}</div></div></div>
+   <p class="meta">Sources: ${F1SRC.filter(([n,u])=>/^https:\/\//.test(u)).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ')}. ${DATA_UPDATED?'Checked '+esc(DATA_UPDATED)+'. ':''}Driver moves can still happen over the winter.</p>`;pump();
 }
 
 // ---------- Standings ----------
@@ -664,7 +666,7 @@ function podiumCard(s,lg){
 }
 
 // Liga MX finals since 2016 (Wikipedia, List of Mexican football champions). Newest first.
-const LMX=[['Clausura 2026','Cruz Azul','Pumas UNAM','0–0, 2–1'],['Apertura 2025','Toluca','Tigres UANL','0–1, 2–1 (9–8 pens)'],['Clausura 2025','Toluca','América','0–0, 2–0'],['Apertura 2024','América','Monterrey','2–1, 1–1'],['Clausura 2024','América','Cruz Azul','1–1, 1–0'],['Apertura 2023','América','Tigres UANL','1–1, 3–0'],['Clausura 2023','Tigres UANL','Guadalajara','0–0, 3–2'],['Apertura 2022','Pachuca','Toluca','5–1, 3–1'],['Clausura 2022','Atlas','Pachuca','2–0, 1–2'],['Apertura 2021','Atlas','León','2–3, 1–0 (4–3 pens)'],['Guardianes 2021','Cruz Azul','Santos Laguna','1–0, 1–1'],['Guardianes 2020','León','Pumas UNAM','1–1, 2–0'],['Apertura 2019','Monterrey','América','2–1, 1–2 (4–2 pens)'],['Clausura 2019','Tigres UANL','León','1–0, 0–0'],['Apertura 2018','América','Cruz Azul','0–0, 2–0'],['Clausura 2018','Santos Laguna','Toluca','2–1, 1–1'],['Apertura 2017','Tigres UANL','Monterrey','1–1, 2–1'],['Clausura 2017','Guadalajara','Tigres UANL','2–2, 2–1'],['Apertura 2016','Tigres UANL','América','1–1, 1–1 (3–0 pens)']];
+let LMX=[['Clausura 2026','Cruz Azul','Pumas UNAM','0–0, 2–1'],['Apertura 2025','Toluca','Tigres UANL','0–1, 2–1 (9–8 pens)'],['Clausura 2025','Toluca','América','0–0, 2–0'],['Apertura 2024','América','Monterrey','2–1, 1–1'],['Clausura 2024','América','Cruz Azul','1–1, 1–0'],['Apertura 2023','América','Tigres UANL','1–1, 3–0'],['Clausura 2023','Tigres UANL','Guadalajara','0–0, 3–2'],['Apertura 2022','Pachuca','Toluca','5–1, 3–1'],['Clausura 2022','Atlas','Pachuca','2–0, 1–2'],['Apertura 2021','Atlas','León','2–3, 1–0 (4–3 pens)'],['Guardianes 2021','Cruz Azul','Santos Laguna','1–0, 1–1'],['Guardianes 2020','León','Pumas UNAM','1–1, 2–0'],['Apertura 2019','Monterrey','América','2–1, 1–2 (4–2 pens)'],['Clausura 2019','Tigres UANL','León','1–0, 0–0'],['Apertura 2018','América','Cruz Azul','0–0, 2–0'],['Clausura 2018','Santos Laguna','Toluca','2–1, 1–1'],['Apertura 2017','Tigres UANL','Monterrey','1–1, 2–1'],['Clausura 2017','Guadalajara','Tigres UANL','2–2, 2–1'],['Apertura 2016','Tigres UANL','América','1–1, 1–1 (3–0 pens)']];
 async function lmxCards(){
   let teams=LG.ligamx.teams;if(!teams){try{const d=await getJSON(API+LG.ligamx.p+'/teams');teams=LG.ligamx.teams=(d.sports?.[0]?.leagues?.[0]?.teams||[]).map(x=>x.team).map(t=>({lg:'ligamx',id:t.id,name:t.displayName,abbr:t.abbreviation,logo:logoOf(t)}))}catch(e){teams=[]}}
   const find=n=>{const w=norm(n).split(' ')[0];return teams.find(t=>norm(t.name).includes(w))};
@@ -882,9 +884,24 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('det').classList.r
 function setView(v){if(!['games','standings','players'].includes(v))v='games';document.body.dataset.view=v;store.set('mt.view',v);
   $('vt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
 $('vt').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;setView(b.dataset.v);window.scrollTo({top:Math.min(window.scrollY,$('vt').offsetTop)})});
+// Hand-checked info (TV listings ESPN lacks, next season's F1 grid, Liga MX champions) lives in data.json,
+// which a weekly job refreshes. The built-in values above are the fallback.
+let DATA_UPDATED='';
+async function loadData(){
+  try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);
+    const d=await fetch('https://deyaxo.github.io/my-teams/data.json?v='+Math.floor(Date.now()/36e5),{signal:ctl.signal}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+    if(d.tv?.byEvent)OVERRIDE=d.tv.byEvent;if(d.tv?.byHomeTeam)TEAM_HOME=d.tv.byHomeTeam;
+    if(Array.isArray(d.f1?.teams)&&d.f1.teams.length){F1TEAMS=d.f1.teams.map(t=>({t:String(t.team),l:String(t.logo||''),c:/^#[0-9a-f]{3,8}$/i.test(t.color||'')?t.color:'#a77bf3',d:(t.drivers||[]).map(x=>[String(x.name),String(x.status||'stay'),x.note?String(x.note):''])}))}
+    if(Array.isArray(d.f1?.leaving))F1OUT=d.f1.leaving.map(x=>[String(x.name),String(x.team2026||''),String(x.note||'')]);
+    if(d.f1?.note)F1NOTE=String(d.f1.note);if(d.f1?.season)F1YEAR=+d.f1.season||F1YEAR;
+    if(Array.isArray(d.f1?.sources))F1SRC=d.f1.sources.map(x=>[String(x.name),String(x.url)]);
+    if(Array.isArray(d.ligamxChampions)&&d.ligamxChampions.length)LMX=d.ligamxChampions.map(x=>[String(x.tournament),String(x.champion),String(x.runnerUp),String(x.final||'')]);
+    DATA_UPDATED=d.updated?new Date(d.updated+'T12:00:00Z').toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}):'';
+  }catch(e){}
+}
 if(filter&&!favs.some(f=>key(f)===filter))filter=null;
 setView(store.get('mt.view','games'));
-renderPlayers();renderStandings();
+loadData().then(()=>{renderPlayers();renderStandings();if(games.length){games.forEach(g=>{if(!g.tv?.length||g.tv.every(b=>b.guess))g.tv=[]});enrich().then(render)}});
 if(favs.length)loadAll();else{render();openSheet()}
 }
 </script>
