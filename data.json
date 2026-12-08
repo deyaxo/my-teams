@@ -339,7 +339,7 @@
    "players": [
     {
      "name": "Lamine Yamal",
-     "why": "Hamstring (right leg)",
+     "why": "Hamstring (right thigh)",
      "back": "after Christmas",
      "status": "out"
     },
@@ -351,26 +351,68 @@
     },
     {
      "name": "Frenkie de Jong",
-     "why": "Injured",
-     "back": "",
+     "why": "Leg injury",
+     "back": "early Jan",
      "status": "out"
     },
     {
      "name": "Andreas Christensen",
-     "why": "Injured",
-     "back": "",
+     "why": "Hamstring",
+     "back": "Jan",
      "status": "out"
     },
     {
-     "name": "Roony Bardghji",
-     "why": "Recovering",
-     "back": "",
+     "name": "Hamza Abdelkarim",
+     "why": "Thigh muscle",
+     "back": "Jan",
      "status": "out"
     },
     {
      "name": "Xavi Espart",
-     "why": "Injured",
+     "why": "Ankle",
+     "back": "late Dec",
+     "status": "out"
+    },
+    {
+     "name": "Roony Bardghji",
+     "why": "Knee (ACL)",
+     "back": "March",
+     "status": "out"
+    },
+    {
+     "name": "João Cancelo",
+     "why": "Knock, being tested",
      "back": "",
+     "status": "doubt"
+    }
+   ]
+  },
+  {
+   "team": "Málaga",
+   "asOf": "2026-12-08",
+   "players": [
+    {
+     "name": "Carlos Dotor",
+     "why": "Hamstring",
+     "back": "",
+     "status": "out"
+    },
+    {
+     "name": "Julen Lobete",
+     "why": "Knee (ACL)",
+     "back": "April",
+     "status": "out"
+    },
+    {
+     "name": "Rafita",
+     "why": "Hamstring",
+     "back": "Feb/Mar",
+     "status": "out"
+    },
+    {
+     "name": "Aarón Ochoa",
+     "why": "Knee (meniscus)",
+     "back": "Jan",
      "status": "out"
     }
    ]
@@ -383,7 +425,7 @@
     {
      "name": "Bryan González",
      "why": "Muscle injury",
-     "back": "",
+     "back": "2nd leg?",
      "status": "out"
     },
     {
@@ -404,6 +446,12 @@
    "team": "Cruz Azul",
    "asOf": "2026-12-08",
    "players": [
+    {
+     "name": "Amaury García",
+     "why": "Muscle, training apart",
+     "back": "",
+     "status": "doubt"
+    },
     {
      "name": "Amaury Morales",
      "why": "Knee (ACL)",
