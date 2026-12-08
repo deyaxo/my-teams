@@ -106,6 +106,15 @@ input[type=search]{width:100%;font-size:17px;min-height:48px;padding:0 16px;bord
 .pl b{font-size:16px;line-height:1.2}
 .pl .meta img{width:16px;height:11px;object-fit:cover;vertical-align:-1px;border-radius:2px;margin-right:4px}
 .av{flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(160deg,#ffd3e6,#e6d8ff);display:grid;place-items:center;overflow:hidden;font:600 15px Fredoka,sans-serif;color:var(--pink)}
+.inj{background:var(--soft);border-radius:16px;padding:10px 12px;display:grid;gap:8px}
+.inj>b{color:var(--pink);font:600 16px Fredoka,sans-serif}
+.inj .it{display:flex;gap:6px;align-items:center;font:600 14px Fredoka,sans-serif;color:var(--mute)}.inj .it img{width:22px;height:22px;object-fit:contain}
+.inj .row{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}
+.inj .p{flex:none;width:96px;text-align:center;display:grid;justify-items:center;gap:3px}
+.inj .fc{position:relative}.inj .fc .av{width:60px;height:60px;box-shadow:0 0 0 3px #fff,0 3px 6px #0002}.inj .fc.doubt .av img{filter:none}.inj .fc.out .av img{filter:grayscale(.35)}
+.inj .tag{position:absolute;right:-6px;top:-4px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 15px Nunito,sans-serif;color:#fff;background:#e0425a;box-shadow:0 0 0 2px #fff}.inj .doubt .tag{background:#f0a03c}
+.inj .nm{font:600 14px Fredoka,sans-serif;line-height:1.1}.inj .why{font-size:12px;color:var(--mute);line-height:1.2}.inj .bk{font-size:12px;font-weight:800;color:var(--pink);background:var(--card);border-radius:999px;padding:2px 8px}
+.inj .key{font-size:12px;color:var(--mute)}
 .av img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;transform:scale(1.45);transform-origin:50% 12%}
 .av img[src*='wikimedia']{transform:scale(1.25);transform-origin:50% 22%;object-position:50% 15%}
 .dbody{overflow:auto;padding:0 18px 28px;display:grid;gap:18px}
@@ -414,6 +423,17 @@ function dayLabel(d){const t=new Date();t.setHours(0,0,0,0);const x=new Date(d);
   return d.toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'})}
 const isMine=(g,tid)=>g.favs.some(f=>f.id===tid);
 
+// Who's out: injured / doubtful players for each team's next game (from data.json, checked a few times a week).
+function injFor(t){return INJ.find(x=>(x.id&&x.id===String(t.id))||(x.team&&norm(x.team)===norm(t.name)))}
+function injHTML(g){
+  if(g.race||!nextIds.has(g.id))return '';
+  const blocks=g.teams.map(t=>{const x=injFor(t);if(!x||!x.p.length)return '';
+    return `<div class="it">${t.logo?`<img src="${esc(t.logo)}" alt="">`:''}${esc(t.name)}</div><div class="row">${x.p.map(p=>`<div class="p"><span class="fc ${p.s}">${av(p.n,t.name)}<span class="tag" aria-label="${p.s==='doubt'?'Doubtful':'Out'}">${p.s==='doubt'?'?':'+'}</span></span><span class="nm">${esc(p.n)}</span>${p.w?`<span class="why">${esc(p.w)}</span>`:''}<span class="bk">${p.s==='doubt'?'Maybe plays':(p.b?'Back '+esc(p.b):'Out')}</span></div>`).join('')}</div>`}).filter(Boolean);
+  if(!blocks.length)return '';
+  const asOf=g.teams.map(injFor).filter(Boolean).map(x=>x.asOf).filter(Boolean).sort().pop();
+  return `<div class="inj"><b>Who's out</b>${blocks.join('')}<span class="key"><span style="color:#e0425a">●</span> out · <span style="color:#f0a03c">●</span> doubtful${asOf?' · checked '+esc(new Date(asOf+'T12:00:00Z').toLocaleDateString([], {month:'short',day:'numeric'})):''}</span></div>`;
+}
+let nextIds=new Set();
 function ticket(g){
   const live=g.state==='in';
   const when=live?`<span class="num">LIVE</span><small>${esc(g.detail)}</small>`:
@@ -426,7 +446,7 @@ function ticket(g){
   const fv=o&&['away','draw','home'].filter(k=>o.ml[k]).sort((x,y)=>parseFloat(o.ml[x])-parseFloat(o.ml[y]))[0];
   const odd=(k,lab)=>`<span class="od ${fv===k?'top':''}"><small>${fv===k?'Favorite · ':''}${esc(lab)}</small>${esc(o.ml[k])}</span>`;
   const odds=o&&(o.ml.home||o.ml.away)?`<div class="odds"><b>DraftKings</b>${odd('away',A.abbr||A.name)}${o.ml.draw?odd('draw','Draw'):''}${odd('home',H.abbr||H.name)}${o.spread?`<span class="od"><small>${esc(H.abbr||'Home')} spread</small>${esc(o.spread)}</span>`:''}${o.ou!==''?`<span class="od"><small>Total</small>${esc(o.ou)}</span>`:''}<a class="dk" href="${esc(o.link)}" target="_blank" rel="noopener">See on DraftKings</a></div>`:'';
-  return `<article class="tk ${live?'live':''}"><div class="when">${when}</div><div class="body"><div class="mu">${tms}</div>${!g.race&&g.teams.length===2?`<button class="cmpb" data-cmp="${esc(g.id)}">Compare teams ›</button>`:''}<div class="watch"><b>Watch</b>${chips}${tv.some(b=>b.guess)?'<small class="meta">expected</small>':''}</div>${odds}<div class="meta">${esc(LG[g.favs[0].lg].n)}${g.venue?' · '+esc(g.venue):''}${g.note?' · '+esc(g.note):''}</div></div></article>`;
+  return `<article class="tk ${live?'live':''}"><div class="when">${when}</div><div class="body"><div class="mu">${tms}</div>${!g.race&&g.teams.length===2?`<button class="cmpb" data-cmp="${esc(g.id)}">Compare teams ›</button>`:''}${injHTML(g)}<div class="watch"><b>Watch</b>${chips}${tv.some(b=>b.guess)?'<small class="meta">expected</small>':''}</div>${odds}<div class="meta">${esc(LG[g.favs[0].lg].n)}${g.venue?' · '+esc(g.venue):''}${g.note?' · '+esc(g.note):''}</div></div></article>`;
 }
 function result(g){
   if(g.race)return `<button class="rs" data-g="${esc(g.id)}" aria-label="Race details"><div class="wl W f1b">F1</div><div><div class="tm mine"><span>${esc(g.name)}</span></div><div class="meta">${esc(g.date.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}))} · ${g.podium.map((n,i)=>'P'+(i+1)+' '+esc(n)).join('  ')}</div></div><div class="sc"><small class="more">Details ›</small></div></button>`;
@@ -442,11 +462,13 @@ function render(){
   const now=Date.now();
   const up=games.filter(g=>sel(g)&&(g.state==='in'||(g.state==='pre'&&g.date>now-6*36e5))).sort((a,b)=>(b.state==='in')-(a.state==='in')||a.date-b.date).slice(0,20);
   const done=games.filter(g=>sel(g)&&g.state==='post').sort((a,b)=>b.date-a.date).slice(0,10);
+  nextIds=new Set();favs.forEach(f=>{const n=games.filter(g=>g.favs.some(x=>key(x)===key(f))&&g.state!=='post').sort((a,b)=>a.date-b.date)[0];if(n)nextIds.add(n.id)});
   $('upn').textContent=up.length?up.length+' games':'';
   let last='',h='';
   for(const g of up){const lab=g.state==='in'?'Happening now':dayLabel(g.date);if(lab!==last){h+=`<div class="day">${esc(lab)}</div>`;last=lab}h+=ticket(g)}
   $('up').innerHTML=h||`<div class="empty">No upcoming games on the schedule right now.${favs.some(f=>f.lg==='f1')&&(!filter||filter.startsWith('f1'))?' The next F1 calendar will show up here once it is published.':''}</div>`;
   $('rec').innerHTML=done.map(result).join('')||'<div class="empty">No finished games yet this season.</div>';
+  if(nextIds.size&&INJ.length)pump();
 }
 
 // Picker
@@ -886,7 +908,7 @@ function setView(v){if(!['games','standings','players'].includes(v))v='games';do
 $('vt').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;setView(b.dataset.v);window.scrollTo({top:Math.min(window.scrollY,$('vt').offsetTop)})});
 // Hand-checked info (TV listings ESPN lacks, next season's F1 grid, Liga MX champions) lives in data.json,
 // which a weekly job refreshes. The built-in values above are the fallback.
-let DATA_UPDATED='';
+let DATA_UPDATED='',INJ=[];
 async function loadData(){
   try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);
     const d=await fetch('https://deyaxo.github.io/my-teams/data.json?v='+Math.floor(Date.now()/36e5),{signal:ctl.signal}).then(r=>{if(!r.ok)throw r.status;return r.json()});
@@ -896,6 +918,7 @@ async function loadData(){
     if(d.f1?.note)F1NOTE=String(d.f1.note);if(d.f1?.season)F1YEAR=+d.f1.season||F1YEAR;
     if(Array.isArray(d.f1?.sources))F1SRC=d.f1.sources.map(x=>[String(x.name),String(x.url)]);
     if(Array.isArray(d.ligamxChampions)&&d.ligamxChampions.length)LMX=d.ligamxChampions.map(x=>[String(x.tournament),String(x.champion),String(x.runnerUp),String(x.final||'')]);
+    if(Array.isArray(d.injuries))INJ=d.injuries.map(x=>({id:String(x.teamId||''),team:String(x.team||''),asOf:String(x.asOf||''),p:(x.players||[]).map(y=>({n:String(y.name||''),w:String(y.why||''),b:String(y.back||''),s:y.status==='doubt'?'doubt':'out'})).filter(y=>y.n)}));
     DATA_UPDATED=d.updated?new Date(d.updated+'T12:00:00Z').toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}):'';
   }catch(e){}
 }
