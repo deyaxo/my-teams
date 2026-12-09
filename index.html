@@ -115,6 +115,7 @@ input[type=search]{width:100%;font-size:17px;min-height:48px;padding:0 16px;bord
 .inj .tag{position:absolute;right:-6px;top:-4px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 15px Nunito,sans-serif;color:#fff;background:#e0425a;box-shadow:0 0 0 2px #fff}.inj .doubt .tag{background:#f0a03c}
 .inj .nm{font:600 14px Fredoka,sans-serif;line-height:1.1}.inj .why{font-size:12px;color:var(--mute);line-height:1.2}.inj .bk{font-size:12px;font-weight:800;color:var(--pink);background:var(--card);border-radius:999px;padding:2px 8px}
 .inj .key{font-size:12px;color:var(--mute)}
+.cuph{display:flex;align-items:center;gap:10px;margin:26px 0 10px;font:600 22px Fredoka,sans-serif;color:var(--pink)}.cuph img{width:34px;height:34px;object-fit:contain}.cuph small{font:700 13px Nunito,sans-serif;color:var(--mute)}
 .av img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;transform:scale(1.45);transform-origin:50% 12%}
 .av img[src*='wikimedia']{transform:scale(1.25);transform-origin:50% 22%;object-position:50% 15%}
 .dbody{overflow:auto;padding:0 18px 28px;display:grid;gap:18px}
@@ -322,6 +323,11 @@ const LEAGUES=[
   {k:'laliga',n:'La Liga',p:'soccer/esp.1',soc:1},{k:'f1',n:'Formula 1',p:'racing/f1',race:1},{k:'cfb',n:'College Football',p:'football/college-football',big:1},
   {k:'cbb',n:'College Basketball',p:'basketball/mens-college-basketball',big:1}];
 const LG=Object.fromEntries(LEAGUES.map(l=>[l.k,l]));
+// Cup competitions also loaded for teams in these leagues (Barça: Champions League + Copa del Rey).
+LG.ucl={k:'ucl',n:'Champions League',p:'soccer/uefa.champions',soc:1};
+const CUPS={laliga:[['soccer/uefa.champions','Champions League'],['soccer/esp.copa_del_rey','Copa del Rey']],epl:[['soccer/uefa.champions','Champions League'],['soccer/eng.fa','FA Cup']]};
+// US TV when ESPN lists none: every Champions League match streams on Paramount+ (CBS has the US rights).
+const CUP_TV={'soccer/uefa.champions':['Paramount+']};
 // Streaming services we can link to. Keys are lowercase fragments of ESPN's network names.
 const STREAM=[['espn+','https://plus.espn.com'],['espn','https://www.espn.com/watch/'],['peacock','https://www.peacocktv.com'],['prime','https://www.amazon.com/primevideo'],['netflix','https://www.netflix.com'],['paramount','https://www.paramountplus.com'],['apple','https://tv.apple.com'],['youtube','https://tv.youtube.com'],['max','https://www.max.com'],['hbo','https://www.max.com'],['league pass','https://www.nba.com/watch/league-pass-stream'],['nfl+','https://www.nfl.com/plus/'],['mlb.tv','https://www.mlb.com/tv'],['nhl.tv','https://www.nhl.com/tv'],['fox one','https://www.foxone.com'],['fubo','https://www.fubo.tv'],['tubi','https://tubitv.com'],['vix','https://vix.com'],['tnt','https://www.tntdrama.com/watchtnt'],['truetv','https://www.max.com'],['fox','https://www.foxsports.com/live'],['nbc','https://www.peacocktv.com'],['cbs','https://www.paramountplus.com'],['abc','https://www.espn.com/watch/'],['telemundo','https://www.peacocktv.com'],['univision','https://vix.com'],['dazn','https://www.dazn.com']];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -349,14 +355,14 @@ function broadcasts(c){
 function scoreOf(s){return s==null?'':typeof s==='object'?(s.displayValue??''):s}
 
 async function loadTeamGames(f){
-  const l=LG[f.lg];const base=API+l.p+'/teams/'+f.id+'/schedule';
-  const urls=l.soc?[base,base+'?fixture=true']:[base];
-  const res=await Promise.allSettled(urls.map(getJSON));
+  const l=LG[f.lg];const comps=[[l.p,l.n],...(CUPS[f.lg]||[])];
+  const jobs=comps.flatMap(([p,n],i)=>{const base=API+p+'/teams/'+f.id+'/schedule';return (l.soc?[base,base+'?fixture=true']:[base]).map(u=>({u,p,n,main:!i}))});
+  const res=await Promise.allSettled(jobs.map(j=>getJSON(j.u)));
   const evs=[];let rec='';
-  for(const r of res)if(r.status==='fulfilled'){evs.push(...(r.value.events||[]));rec=rec||r.value.team?.recordSummary||''}
+  res.forEach((r,i)=>{if(r.status!=='fulfilled')return;const j=jobs[i];for(const e of r.value.events||[])evs.push({e,p:j.p,n:j.n});if(j.main)rec=rec||r.value.team?.recordSummary||''});
   teamCache[key(f)]={rec};
-  return evs.map(e=>{const c=e.competitions?.[0]||{};const st=c.status?.type||e.status?.type||{};
-    return {id:e.id,date:new Date(e.date),state:st.state,detail:st.shortDetail||st.detail||'',fav:f,
+  return evs.map(({e,p,n})=>{const c=e.competitions?.[0]||{};const st=c.status?.type||e.status?.type||{};
+    return {id:e.id,p,cn:n,date:new Date(e.date),state:st.state,detail:st.shortDetail||st.detail||'',fav:f,
       teams:(c.competitors||[]).map(x=>({id:x.team?.id,abbr:x.team?.abbreviation,name:x.team?.shortDisplayName||x.team?.displayName,logo:logoOf(x.team),ha:x.homeAway,score:scoreOf(x.score),win:x.winner})),
       tv:broadcasts(c),venue:c.venue?.fullName||'',note:c.notes?.[0]?.headline||''}});
 }
@@ -390,20 +396,21 @@ function parseOdds(c){
   let link=o.link?.href||'';try{const pre=new URL(link).searchParams.get('preurl');if(pre)link=pre}catch{}
   return {ml:{home:v(ml.home),away:v(ml.away),draw:v(ml.draw)},spread:o.pointSpread?.home?.close?.line||'',ou:o.overUnder??'',details:o.details||'',link:/^https:\/\/sportsbook\.draftkings\.com\//.test(link)?link:'https://sportsbook.draftkings.com/'};
 }
+const gp=g=>g.p||LG[g.favs[0].lg].p, gn=g=>g.cn||LG[g.favs[0].lg].n;
 async function enrich(){
   const now=Date.now(),soon=now+21*864e5;const by={};
-  for(const g of games){if(g.race||g.state==='post'||g.date>soon)continue;(by[g.favs[0].lg]??=[]).push(g)}
-  await Promise.allSettled(Object.entries(by).map(async([lg,list])=>{
+  for(const g of games){if(g.race||g.state==='post'||g.date>soon)continue;(by[gp(g)]??=[]).push(g)}
+  await Promise.allSettled(Object.entries(by).map(async([path,list])=>{
     // ESPN scoreboard days follow US Eastern dates; one request per game day
     const et=d=>d.toLocaleDateString('en-CA',{timeZone:'America/New_York'}).replaceAll('-','');
     const days=[...new Set(list.map(g=>et(g.date)))].slice(0,12);
-    const res=await Promise.allSettled(days.map(day=>getJSON(API+LG[lg].p+'/scoreboard?dates='+day+'&limit=300')));
+    const res=await Promise.allSettled(days.map(day=>getJSON(API+path+'/scoreboard?dates='+day+'&limit=300')));
     const m=new Map(res.flatMap(r=>r.status==='fulfilled'?(r.value.events||[]).map(e=>[e.id,e.competitions?.[0]||{}]):[]));
     for(const g of list){const c=m.get(g.id);if(!c)continue;g.odds=parseOdds(c);if(!g.tv.length)g.tv=broadcasts(c)}
   }));
   for(const g of games){if(g.race||g.tv.length)continue;
     const home=g.teams.find(t=>t.ha==='home');const lg=g.favs[0].lg;
-    const k=OVERRIDE[g.id]||(home&&TEAM_HOME[lg+':'+home.id]);if(k)g.tv=asTv(k)}
+    const k=OVERRIDE[g.id]||CUP_TV[gp(g)]||(gp(g)===LG[lg].p&&home&&TEAM_HOME[lg+':'+home.id]);if(k)g.tv=asTv(k)}
 }
 async function loadAll(){
   if(!favs.length){games=[];render();return}
@@ -446,13 +453,13 @@ function ticket(g){
   const fv=o&&['away','draw','home'].filter(k=>o.ml[k]).sort((x,y)=>parseFloat(o.ml[x])-parseFloat(o.ml[y]))[0];
   const odd=(k,lab)=>`<span class="od ${fv===k?'top':''}"><small>${fv===k?'Favorite · ':''}${esc(lab)}</small>${esc(o.ml[k])}</span>`;
   const odds=o&&(o.ml.home||o.ml.away)?`<div class="odds"><b>DraftKings</b>${odd('away',A.abbr||A.name)}${o.ml.draw?odd('draw','Draw'):''}${odd('home',H.abbr||H.name)}${o.spread?`<span class="od"><small>${esc(H.abbr||'Home')} spread</small>${esc(o.spread)}</span>`:''}${o.ou!==''?`<span class="od"><small>Total</small>${esc(o.ou)}</span>`:''}<a class="dk" href="${esc(o.link)}" target="_blank" rel="noopener">See on DraftKings</a></div>`:'';
-  return `<article class="tk ${live?'live':''}"><div class="when">${when}</div><div class="body"><div class="mu">${tms}</div>${!g.race&&g.teams.length===2?`<button class="cmpb" data-cmp="${esc(g.id)}">Compare teams ›</button>`:''}${injHTML(g)}<div class="watch"><b>Watch</b>${chips}${tv.some(b=>b.guess)?'<small class="meta">expected</small>':''}</div>${odds}<div class="meta">${esc(LG[g.favs[0].lg].n)}${g.venue?' · '+esc(g.venue):''}${g.note?' · '+esc(g.note):''}</div></div></article>`;
+  return `<article class="tk ${live?'live':''}"><div class="when">${when}</div><div class="body"><div class="mu">${tms}</div>${!g.race&&g.teams.length===2?`<button class="cmpb" data-cmp="${esc(g.id)}">Compare teams ›</button>`:''}${injHTML(g)}<div class="watch"><b>Watch</b>${chips}${tv.some(b=>b.guess)?'<small class="meta">expected</small>':''}</div>${odds}<div class="meta">${esc(gn(g))}${g.venue?' · '+esc(g.venue):''}${g.note?' · '+esc(g.note):''}</div></div></article>`;
 }
 function result(g){
   if(g.race)return `<button class="rs" data-g="${esc(g.id)}" aria-label="Race details"><div class="wl W f1b">F1</div><div><div class="tm mine"><span>${esc(g.name)}</span></div><div class="meta">${esc(g.date.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}))} · ${g.podium.map((n,i)=>'P'+(i+1)+' '+esc(n)).join('  ')}</div></div><div class="sc"><small class="more">Details ›</small></div></button>`;
   const me=g.teams.find(t=>isMine(g,t.id))||g.teams[0];const op=g.teams.find(t=>t!==me)||{};
   const wl=me.win?'W':op.win?'L':'T';
-  return `<button class="rs" data-g="${esc(g.id)}" aria-label="Game details"><div class="wl ${wl}">${wl}</div><div><div class="tm mine">${me.logo?`<img src="${esc(me.logo)}" alt="">`:''}<span>${esc(me.name)} <span class="meta">${me.ha==='home'?'vs':'at'} ${esc(op.name)}</span></span></div><div class="meta">${esc(g.date.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}))} · ${esc(LG[g.favs[0].lg].n)}</div></div><div class="sc">${esc(me.score)}–${esc(op.score)}<small class="more">Details ›</small></div></button>`;
+  return `<button class="rs" data-g="${esc(g.id)}" aria-label="Game details"><div class="wl ${wl}">${wl}</div><div><div class="tm mine">${me.logo?`<img src="${esc(me.logo)}" alt="">`:''}<span>${esc(me.name)} <span class="meta">${me.ha==='home'?'vs':'at'} ${esc(op.name)}</span></span></div><div class="meta">${esc(g.date.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}))} · ${esc(gn(g))}</div></div><div class="sc">${esc(me.score)}–${esc(op.score)}<small class="more">Details ›</small></div></button>`;
 }
 
 function render(){
@@ -662,6 +669,8 @@ async function renderStandings(){
     if(f.lg==='f1'){const h=await f1Tables();if(want!==curSt)return;$('stn').textContent='2026 season';$('table').innerHTML=h;pump();renderPast('f1',want);return}
     const t=await leagueTable(f.lg);if(want!==curSt)return;
     $('stn').textContent=t.groups.length===1?t.groups[0].name:t.title;$('table').innerHTML=tableHTML(t,f);renderPast(f.lg,want);
+    if(CUPS[f.lg]?.some(c=>c[0]===LG.ucl.p))leagueTable('ucl').then(u=>{if(want!==curSt||!u.groups.some(g=>g.rows.length))return;
+      $('table').insertAdjacentHTML('beforeend',`<h3 class="cuph"><img src="https://a.espncdn.com/i/leaguelogos/soccer/500/2.png" alt="">Champions League <small>${esc(((u.groups[0]?.name||'').match(/\d{4}-\d{2}/)||[''])[0])}</small></h3>`+tableHTML(u,f))}).catch(()=>{});
   }catch(e){$('table').innerHTML='<div class="spin">Could not load standings right now.</div>'}
 }
 $('stabs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){curSt=b.dataset.s;renderStandings()}});
@@ -789,7 +798,7 @@ const impl=o=>{const n=parseFloat(o);if(!n)return 0;return n<0?-n/(-n+100):100/(
 async function openCompare(g){
   $('det').classList.add('on');$('dbody').innerHTML='<div class="spin">Sizing up the matchup…</div>';
   const lg=g.favs[0].lg;const me=g.teams.find(t=>isMine(g,t.id))||g.teams[0],op=g.teams.find(t=>t!==me)||{};
-  const [sumR,tblR]=await Promise.allSettled([getJSON(API+LG[lg].p+'/summary?event='+encodeURIComponent(g.id)),leagueTable(lg)]);
+  const [sumR,tblR]=await Promise.allSettled([getJSON(API+gp(g)+'/summary?event='+encodeURIComponent(g.id)),leagueTable(lg)]);
   const sm=sumR.status==='fulfilled'?sumR.value:{};const rows=tblR.status==='fulfilled'?tblR.value.groups.flatMap(x=>x.rows):[];
   const R=id=>rows.find(r=>r.id===id)?.st||{};const A=R(me.id),B=R(op.id);
   const l5=id=>(sm.lastFiveGames||[]).find(x=>x.team?.id===id)?.events||[];
@@ -862,7 +871,7 @@ async function openGame(g){
   if(g.race)return openRace(g);
   $('det').classList.add('on');const lg=LG[g.favs[0].lg];
   $('dbody').innerHTML='<div class="spin">Loading game…</div>';
-  let d;try{d=await getJSON(API+lg.p+'/summary?event='+encodeURIComponent(g.id))}catch(e){$('dbody').innerHTML='<div class="spin">Could not load this game right now.</div>';return}
+  let d;try{d=await getJSON(API+gp(g)+'/summary?event='+encodeURIComponent(g.id))}catch(e){$('dbody').innerHTML='<div class="spin">Could not load this game right now.</div>';return}
   const comp=d.header?.competitions?.[0]||{};const cs=comp.competitors||[];
   const H=cs.find(c=>c.homeAway==='home')||cs[0]||{},A=cs.find(c=>c.homeAway==='away')||cs[1]||{};
   const logo={},color={};for(const c of cs){logo[c.team?.displayName]=logoOf(c.team);color[c.team?.displayName]=c.team?.color}
