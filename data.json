@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-11",
  "tv": {
   "byEvent": {
    "401938871": [
@@ -335,30 +335,30 @@
   {
    "team": "Barcelona",
    "teamId": "83",
-   "asOf": "2026-12-08",
+   "asOf": "2026-12-11",
    "players": [
     {
      "name": "Lamine Yamal",
      "why": "Hamstring (right thigh)",
-     "back": "after Christmas",
+     "back": "Jan",
      "status": "out"
     },
     {
      "name": "Pedri",
-     "why": "Groin, mild",
-     "back": "late Dec",
+     "why": "Groin (adductor), mild",
+     "back": "Dec 19",
      "status": "out"
     },
     {
      "name": "Frenkie de Jong",
-     "why": "Leg injury",
-     "back": "early Jan",
+     "why": "Calf",
+     "back": "Jan",
      "status": "out"
     },
     {
      "name": "Andreas Christensen",
-     "why": "Hamstring",
-     "back": "Jan",
+     "why": "Muscle injury",
+     "back": "early Jan",
      "status": "out"
     },
     {
@@ -370,7 +370,7 @@
     {
      "name": "Xavi Espart",
      "why": "Ankle",
-     "back": "late Dec",
+     "back": "next week",
      "status": "out"
     },
     {
@@ -378,19 +378,19 @@
      "why": "Knee (ACL)",
      "back": "March",
      "status": "out"
-    },
-    {
-     "name": "João Cancelo",
-     "why": "Knock, being tested",
-     "back": "",
-     "status": "doubt"
     }
    ]
   },
   {
    "team": "Málaga",
-   "asOf": "2026-12-08",
+   "asOf": "2026-12-11",
    "players": [
+    {
+     "name": "Diego Murillo",
+     "why": "Knee discomfort",
+     "back": "",
+     "status": "out"
+    },
     {
      "name": "Carlos Dotor",
      "why": "Hamstring",
@@ -420,23 +420,29 @@
   {
    "team": "Guadalajara",
    "teamId": "219",
-   "asOf": "2026-12-08",
+   "asOf": "2026-12-11",
    "players": [
     {
-     "name": "Bryan González",
-     "why": "Muscle injury",
-     "back": "2nd leg?",
+     "name": "Omar Govea",
+     "why": "Suspended (red card)",
+     "back": "",
      "status": "out"
     },
     {
      "name": "Richard Ledezma",
+     "why": "Thigh muscle",
+     "back": "",
+     "status": "out"
+    },
+    {
+     "name": "Bryan González",
      "why": "Muscle injury",
      "back": "",
      "status": "doubt"
     },
     {
-     "name": "José Castillo",
-     "why": "Muscle discomfort",
+     "name": "Hugo Camberos",
+     "why": "Head knock (concussion check)",
      "back": "",
      "status": "doubt"
     }
@@ -444,14 +450,8 @@
   },
   {
    "team": "Cruz Azul",
-   "asOf": "2026-12-08",
+   "asOf": "2026-12-11",
    "players": [
-    {
-     "name": "Amaury García",
-     "why": "Muscle, training apart",
-     "back": "",
-     "status": "doubt"
-    },
     {
      "name": "Amaury Morales",
      "why": "Knee (ACL)",
