@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-14",
  "tv": {
   "byEvent": {
    "401938871": [
@@ -216,6 +216,12 @@
   ]
  },
  "ligamxChampions": [
+  {
+   "tournament": "Apertura 2026",
+   "champion": "Cruz Azul",
+   "runnerUp": "Guadalajara",
+   "final": "2–1, 1–2 (5–4 pens)"
+  },
   {
    "tournament": "Clausura 2026",
    "champion": "Cruz Azul",
