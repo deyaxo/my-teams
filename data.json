@@ -404,6 +404,25 @@
      "status": "doubt"
     }
    ]
+  },
+  {
+   "team": "Real Sociedad",
+   "teamId": "89",
+   "asOf": "2026-12-15",
+   "players": [
+    {
+     "name": "Ander Barrenetxea",
+     "why": "Thigh (tendon)",
+     "back": "late May",
+     "status": "out"
+    },
+    {
+     "name": "\u00c1lvaro Odriozola",
+     "why": "Knee (ACL)",
+     "back": "early Jan",
+     "status": "out"
+    }
+   ]
   }
  ]
 }
