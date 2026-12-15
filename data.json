@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "tv": {
   "byEvent": {
    "401938871": [
@@ -341,12 +341,12 @@
   {
    "team": "Barcelona",
    "teamId": "83",
-   "asOf": "2026-12-11",
+   "asOf": "2026-12-15",
    "players": [
     {
      "name": "Lamine Yamal",
-     "why": "Hamstring (right thigh)",
-     "back": "Jan",
+     "why": "Hamstring",
+     "back": "Jan 2",
      "status": "out"
     },
     {
@@ -356,9 +356,15 @@
      "status": "out"
     },
     {
+     "name": "Xavi Espart",
+     "why": "Ankle (back in training)",
+     "back": "Dec 19",
+     "status": "out"
+    },
+    {
      "name": "Frenkie de Jong",
      "why": "Calf",
-     "back": "Jan",
+     "back": "early Jan",
      "status": "out"
     },
     {
@@ -374,12 +380,6 @@
      "status": "out"
     },
     {
-     "name": "Xavi Espart",
-     "why": "Ankle",
-     "back": "next week",
-     "status": "out"
-    },
-    {
      "name": "Roony Bardghji",
      "why": "Knee (ACL)",
      "back": "March",
@@ -388,93 +388,20 @@
    ]
   },
   {
-   "team": "Málaga",
-   "asOf": "2026-12-11",
+   "team": "Real Zaragoza",
+   "asOf": "2026-12-15",
    "players": [
     {
-     "name": "Diego Murillo",
-     "why": "Knee discomfort",
-     "back": "",
-     "status": "out"
-    },
-    {
-     "name": "Carlos Dotor",
+     "name": "Hugo Barrachina",
      "why": "Hamstring",
      "back": "",
      "status": "out"
     },
     {
-     "name": "Julen Lobete",
-     "why": "Knee (ACL)",
-     "back": "April",
-     "status": "out"
-    },
-    {
-     "name": "Rafita",
-     "why": "Hamstring",
-     "back": "Feb/Mar",
-     "status": "out"
-    },
-    {
-     "name": "Aarón Ochoa",
-     "why": "Knee (meniscus)",
-     "back": "Jan",
-     "status": "out"
-    }
-   ]
-  },
-  {
-   "team": "Guadalajara",
-   "teamId": "219",
-   "asOf": "2026-12-11",
-   "players": [
-    {
-     "name": "Omar Govea",
-     "why": "Suspended (red card)",
-     "back": "",
-     "status": "out"
-    },
-    {
-     "name": "Richard Ledezma",
-     "why": "Thigh muscle",
-     "back": "",
-     "status": "out"
-    },
-    {
-     "name": "Bryan González",
-     "why": "Muscle injury",
+     "name": "Tachi",
+     "why": "Ankle sprain",
      "back": "",
      "status": "doubt"
-    },
-    {
-     "name": "Hugo Camberos",
-     "why": "Head knock (concussion check)",
-     "back": "",
-     "status": "doubt"
-    }
-   ]
-  },
-  {
-   "team": "Cruz Azul",
-   "asOf": "2026-12-11",
-   "players": [
-    {
-     "name": "Amaury Morales",
-     "why": "Knee (ACL)",
-     "back": "",
-     "status": "out"
-    },
-    {
-     "name": "Cristian Jiménez",
-     "why": "Knee surgery (ACL)",
-     "back": "",
-     "status": "out"
-    },
-    {
-     "name": "Mateo Levy",
-     "why": "Knee surgery (meniscus)",
-     "back": "",
-     "status": "out"
     }
    ]
   }
