@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-18",
  "tv": {
   "byEvent": {
    "401938871": [
@@ -341,7 +341,7 @@
   {
    "team": "Barcelona",
    "teamId": "83",
-   "asOf": "2026-12-15",
+   "asOf": "2026-12-18",
    "players": [
     {
      "name": "Lamine Yamal",
@@ -350,28 +350,16 @@
      "status": "out"
     },
     {
-     "name": "Pedri",
-     "why": "Groin (adductor), mild",
-     "back": "Dec 19",
-     "status": "out"
-    },
-    {
-     "name": "Xavi Espart",
-     "why": "Ankle (back in training)",
-     "back": "Dec 19",
-     "status": "out"
-    },
-    {
      "name": "Frenkie de Jong",
      "why": "Calf",
-     "back": "early Jan",
+     "back": "Jan",
      "status": "out"
     },
     {
      "name": "Andreas Christensen",
-     "why": "Muscle injury",
+     "why": "Hamstring",
      "back": "early Jan",
-     "status": "out"
+     "status": "doubt"
     },
     {
      "name": "Hamza Abdelkarim",
@@ -388,27 +376,9 @@
    ]
   },
   {
-   "team": "Real Zaragoza",
-   "asOf": "2026-12-15",
-   "players": [
-    {
-     "name": "Hugo Barrachina",
-     "why": "Hamstring",
-     "back": "",
-     "status": "out"
-    },
-    {
-     "name": "Tachi",
-     "why": "Ankle sprain",
-     "back": "",
-     "status": "doubt"
-    }
-   ]
-  },
-  {
    "team": "Real Sociedad",
    "teamId": "89",
-   "asOf": "2026-12-15",
+   "asOf": "2026-12-18",
    "players": [
     {
      "name": "Ander Barrenetxea",
@@ -420,6 +390,12 @@
      "name": "\u00c1lvaro Odriozola",
      "why": "Knee (ACL)",
      "back": "early Jan",
+     "status": "out"
+    },
+    {
+     "name": "Job Ochieng",
+     "why": "Ankle",
+     "back": "",
      "status": "out"
     }
    ]
