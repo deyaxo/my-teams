@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-22",
  "tv": {
   "byEvent": {
    "401938871": [
@@ -341,25 +341,37 @@
   {
    "team": "Barcelona",
    "teamId": "83",
-   "asOf": "2026-12-18",
+   "asOf": "2026-12-22",
    "players": [
+    {
+     "name": "Gerard Martín",
+     "why": "Suspended (red card)",
+     "back": "Jan 6",
+     "status": "out"
+    },
     {
      "name": "Lamine Yamal",
      "why": "Hamstring",
      "back": "Jan 2",
-     "status": "out"
+     "status": "doubt"
+    },
+    {
+     "name": "Joan García",
+     "why": "Broken nose",
+     "back": "Jan 2",
+     "status": "doubt"
+    },
+    {
+     "name": "Andreas Christensen",
+     "why": "Muscle discomfort",
+     "back": "early Jan",
+     "status": "doubt"
     },
     {
      "name": "Frenkie de Jong",
      "why": "Calf",
-     "back": "Jan",
+     "back": "mid Jan",
      "status": "out"
-    },
-    {
-     "name": "Andreas Christensen",
-     "why": "Hamstring",
-     "back": "early Jan",
-     "status": "doubt"
     },
     {
      "name": "Hamza Abdelkarim",
@@ -376,27 +388,52 @@
    ]
   },
   {
-   "team": "Real Sociedad",
-   "teamId": "89",
-   "asOf": "2026-12-18",
+   "team": "Espanyol",
+   "teamId": "88",
+   "asOf": "2026-12-22",
    "players": [
     {
-     "name": "Ander Barrenetxea",
-     "why": "Thigh (tendon)",
-     "back": "late May",
+     "name": "Edu Expósito",
+     "why": "Shoulder (surgery)",
+     "back": "late March",
      "status": "out"
     },
     {
-     "name": "\u00c1lvaro Odriozola",
+     "name": "Gabriel Moscardo",
      "why": "Knee (ACL)",
-     "back": "early Jan",
+     "back": "next season",
      "status": "out"
     },
     {
-     "name": "Job Ochieng",
-     "why": "Ankle",
-     "back": "",
+     "name": "Àlex Calatrava",
+     "why": "Knee (ACL)",
+     "back": "next season",
      "status": "out"
+    },
+    {
+     "name": "Kike García",
+     "why": "Hamstring",
+     "back": "",
+     "status": "doubt"
+    }
+   ]
+  },
+  {
+   "team": "Guadalajara",
+   "teamId": "219",
+   "asOf": "2026-12-22",
+   "players": [
+    {
+     "name": "Richard Ledezma",
+     "why": "Muscle injury",
+     "back": "",
+     "status": "doubt"
+    },
+    {
+     "name": "Hugo Camberos",
+     "why": "Concussion",
+     "back": "",
+     "status": "doubt"
     }
    ]
   }
