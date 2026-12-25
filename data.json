@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-25",
  "tv": {
   "byEvent": {
    "401938871": [
@@ -341,12 +341,12 @@
   {
    "team": "Barcelona",
    "teamId": "83",
-   "asOf": "2026-12-22",
+   "asOf": "2026-12-25",
    "players": [
     {
      "name": "Gerard Martín",
      "why": "Suspended (red card)",
-     "back": "Jan 6",
+     "back": "Jan 7",
      "status": "out"
     },
     {
@@ -390,7 +390,7 @@
   {
    "team": "Espanyol",
    "teamId": "88",
-   "asOf": "2026-12-22",
+   "asOf": "2026-12-25",
    "players": [
     {
      "name": "Edu Expósito",
@@ -421,7 +421,7 @@
   {
    "team": "Guadalajara",
    "teamId": "219",
-   "asOf": "2026-12-22",
+   "asOf": "2026-12-25",
    "players": [
     {
      "name": "Richard Ledezma",
