@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-29",
  "tv": {
   "byEvent": {
    "401938871": [
@@ -341,7 +341,7 @@
   {
    "team": "Barcelona",
    "teamId": "83",
-   "asOf": "2026-12-25",
+   "asOf": "2026-12-29",
    "players": [
     {
      "name": "Gerard Martín",
@@ -365,7 +365,7 @@
      "name": "Andreas Christensen",
      "why": "Muscle discomfort",
      "back": "early Jan",
-     "status": "doubt"
+     "status": "out"
     },
     {
      "name": "Frenkie de Jong",
@@ -390,7 +390,7 @@
   {
    "team": "Espanyol",
    "teamId": "88",
-   "asOf": "2026-12-25",
+   "asOf": "2026-12-29",
    "players": [
     {
      "name": "Edu Expósito",
@@ -413,7 +413,7 @@
     {
      "name": "Kike García",
      "why": "Hamstring",
-     "back": "",
+     "back": "Jan or early Feb",
      "status": "doubt"
     }
    ]
@@ -421,7 +421,7 @@
   {
    "team": "Guadalajara",
    "teamId": "219",
-   "asOf": "2026-12-25",
+   "asOf": "2026-12-29",
    "players": [
     {
      "name": "Luis Romo",
