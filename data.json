@@ -351,14 +351,14 @@
     },
     {
      "name": "Andreas Christensen",
-     "why": "Muscle discomfort",
-     "back": "from Jan 7",
+     "why": "Muscle injury",
+     "back": "Jan 7–10",
      "status": "out"
     },
     {
      "name": "Frenkie de Jong",
      "why": "Calf",
-     "back": "from Jan 7",
+     "back": "Jan 7–10",
      "status": "out"
     },
     {
@@ -397,6 +397,24 @@
      "why": "Knee (ACL)",
      "back": "next season",
      "status": "out"
+    }
+   ]
+  },
+  {
+   "team": "Sporting Gijón",
+   "asOf": "2027-01-01",
+   "players": [
+    {
+     "name": "Konrad de la Fuente",
+     "why": "Knee (surgery)",
+     "back": "",
+     "status": "out"
+    },
+    {
+     "name": "Alejo Sarco",
+     "why": "Discomfort",
+     "back": "",
+     "status": "doubt"
     }
    ]
   },
