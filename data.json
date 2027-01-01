@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2027-01-01",
  "tv": {
   "byEvent": {
    "401938871": [
@@ -341,7 +341,7 @@
   {
    "team": "Barcelona",
    "teamId": "83",
-   "asOf": "2026-12-29",
+   "asOf": "2027-01-01",
    "players": [
     {
      "name": "Gerard Martín",
@@ -350,27 +350,15 @@
      "status": "out"
     },
     {
-     "name": "Lamine Yamal",
-     "why": "Hamstring",
-     "back": "Jan 2",
-     "status": "doubt"
-    },
-    {
-     "name": "Joan García",
-     "why": "Broken nose",
-     "back": "Jan 2",
-     "status": "doubt"
-    },
-    {
      "name": "Andreas Christensen",
      "why": "Muscle discomfort",
-     "back": "early Jan",
+     "back": "from Jan 7",
      "status": "out"
     },
     {
      "name": "Frenkie de Jong",
      "why": "Calf",
-     "back": "mid Jan",
+     "back": "from Jan 7",
      "status": "out"
     },
     {
@@ -390,7 +378,7 @@
   {
    "team": "Espanyol",
    "teamId": "88",
-   "asOf": "2026-12-29",
+   "asOf": "2027-01-01",
    "players": [
     {
      "name": "Edu Expósito",
@@ -409,19 +397,13 @@
      "why": "Knee (ACL)",
      "back": "next season",
      "status": "out"
-    },
-    {
-     "name": "Kike García",
-     "why": "Hamstring",
-     "back": "Jan or early Feb",
-     "status": "doubt"
     }
    ]
   },
   {
    "team": "Guadalajara",
    "teamId": "219",
-   "asOf": "2026-12-29",
+   "asOf": "2027-01-01",
    "players": [
     {
      "name": "Luis Romo",
